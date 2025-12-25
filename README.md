@@ -37,7 +37,7 @@ python extract_evernote.py --oauth --oauth-callback https://localhost/
 
 表示された URL をブラウザで開き、許可後に出てくる verifier を入力すると
 アクセストークンが表示されます。それを `EVERNOTE_TOKEN` に設定して実行してください。
-(404になってしまう場合、verifierはURLのなかにかいてありますので、それをコピペしてきてください)
+404 になってしまう場合は、遷移先 URL の `oauth_verifier` をコピーして入力します。
 
 
 ## Output
@@ -52,3 +52,10 @@ python extract_evernote.py --oauth --oauth-callback https://localhost/
 - ノート名やリソース名は安全なファイル名に変換されます。
 - `note.md` は簡易的な変換です。必要なら強化できます。
 - ノートの数が多い場合は時間がかかります。
+- レートリミットが発生した場合は待機して自動再開します。
+
+## Troubleshooting
+
+- `rateLimitDuration` が出る: 指示された秒数だけ待って再開されます。再実行しても OK です。
+- `File name too long`: リソース名を短縮して保存します。
+- `ModuleNotFoundError: evernote3`: `pip install -r requirements.txt` を実行してください。
